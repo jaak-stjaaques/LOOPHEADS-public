@@ -15,9 +15,6 @@ after recording, erase notes as the playhead passes them, or let **Memory Leak**
 fade notes one by one. When a combination feels right, tap **SAVE** to keep it
 as a single snapshot.
 
-The battery icon in the upper-right corner of each menu shows the FM‑1’s
-approximate charge level. More bars indicate a higher charge.
-
 ## Play in a browser
 
 Open [LOOPHEADS in the FM‑1 emulator](https://joakimeriksson.github.io/fm1-emu/?fw=loopheads&mhz=100#play).
