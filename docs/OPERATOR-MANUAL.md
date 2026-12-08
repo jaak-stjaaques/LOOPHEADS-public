@@ -2,6 +2,19 @@
 
 For **LOOPHEADS 0.1.2** on the **M‑VAVE FM‑1**.
 
+## The idea in one minute
+
+<p align="center"><img src="screenshots/boot.png" width="320" alt="LOOPHEADS boot logo and version 0.1.2"></p>
+
+LOOPHEADS is a four-tape instrument for the **M‑VAVE FM‑1**. Each tape loops at its
+own length and plays through its own Karplus–Strong sound. Play a phrase, overdub
+it, then let the loops drift in and out of alignment.
+
+The idea is to make a small set of controls worth playing live. Change a scale
+after recording, erase notes as the playhead passes them, or let **Memory Leak**
+fade notes one by one. When a combination feels right, tap **SAVE** to keep it
+as a single snapshot.
+
 The battery icon in the upper-right corner of each menu shows the FM‑1’s
 approximate charge level. More bars indicate a higher charge.
 
