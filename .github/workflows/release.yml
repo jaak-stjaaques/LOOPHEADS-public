@@ -1,4 +1,4 @@
-# Build LOOPHEADS, run the host tests, and publish the FM-1 package on version tags.
+# Build LOOPHEADS, run the host tests, and publish the FM-1 and SMK-37 packages on version tags.
 # The JieLi toolchain comes from pkgman.jieliapp.com (tools/get_toolchain.sh), the AC79 SDK from gitee.com, as in
 # sloopDX's and OberVave's workflows. Run by hand (workflow_dispatch) for a test build without a release.
 name: release
@@ -53,7 +53,11 @@ jobs:
         run: |
           version=$(cat VERSION)
           test "$GITHUB_REF_NAME" = "v$version"
-          (cd build && sha256sum "loopheads_$version.fwsc" > SHA256SUMS)
+          BOARD=smk37 sh build.sh --release "$version"              # the SMK-37 packages: loopheads_VERSION-smk37*.fwsc
+          BOARD=smk37 MODEL=elite sh build.sh --release "$version"
+          BOARD=smk37 MODEL=mke sh build.sh --release "$version"
+          ls -l build/loopheads_"$version"*.fwsc
+          (cd build && sha256sum loopheads_"$version"*.fwsc > SHA256SUMS)
 
       - uses: actions/upload-artifact@v4
         with:
@@ -85,4 +89,4 @@ jobs:
           esac
           gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
             --title "LOOPHEADS $version" "${release_flags[@]}" \
-            "build/loopheads_$version.fwsc" build/SHA256SUMS
+            build/loopheads_"$version"*.fwsc build/SHA256SUMS

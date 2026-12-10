@@ -328,7 +328,7 @@ def main():
             name = f"loopheads_{a.release}.fwsc"
         else:
             PRODUCT = MODELS[model] + "_99" + m[2]
-            name = f"dinghy-{a.release}{suffix}.fwsc"
+            name = f"loopheads_{a.release}{suffix}.fwsc"
     fm1pkg_make.SDK = a.sdk
     for rel, sha in SDK_SHA256.items():          # fail early without the SDK
         if hashlib.sha256(fm1pkg_make.sdk_file(rel)).hexdigest() != sha:
